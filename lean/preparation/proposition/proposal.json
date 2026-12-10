@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $m\\geq 4$, set $n=8m$.",
+      "id": "integer-domain",
+      "lean_fragment": "∀ m : Int, 4 ≤ m →\n    ∃ r : ℝ, IsGreatest suvagiyaQuarticRoots r ∧\n      IsLeast (suvagiyaRadiusValues (8 * m.toNat)) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n(1,2)$ be the undirected graph with vertex set $\\mathbb Z/n\\mathbb Z$ and edges $\\{i,i+1\\}$ and $\\{i,i+2\\}$ for each $i$, with addition taken modulo $n$.",
+      "id": "circulant-edges",
+      "lean_fragment": "  if j.val = (i.val + 1) % n then suvagiyaEdgeSign (σ.1 i)\n  else if j.val = (i.val + 2) % n then suvagiyaEdgeSign (σ.2 i)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An edge signing $\\sigma\\colon E(C_n(1,2))\\to\\{+1,-1\\}$ assigns a sign independently to each edge.",
+      "id": "independent-signings",
+      "lean_fragment": "private abbrev suvagiyaSigning (n : Nat) := (Fin n → Bool) × (Fin n → Bool)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum ranges over all signs on the step-1 and step-2 edges, including signings with either sign product around the step-1 Hamilton cycle.",
+      "id": "both-hamilton-products",
+      "lean_fragment": "  {s | ∃ σ : suvagiyaSigning n, IsGreatest (abs '' spectrum ℝ (suvagiyaAdjacency σ)) s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its real symmetric signed adjacency matrix $A_\\sigma$ has entries $\\sigma(\\{u,v\\})$ on edges and zero elsewhere.",
+      "id": "signed-adjacency",
+      "lean_fragment": "  suvagiyaForward σ + (suvagiyaForward σ).transpose\n\nprivate noncomputable def suvagiyaAdjacency {n : Nat} (σ : suvagiyaSigning n) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  (suvagiyaAdjacencyRat σ).map (Rat.castHom ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\rho(A_\\sigma)=\\max\\{|\\lambda|\\mid\\lambda\\text{ is an eigenvalue of }A_\\sigma\\}$.",
+      "id": "spectral-radius",
+      "lean_fragment": "  {s | ∃ σ : suvagiyaSigning n, IsGreatest (abs '' spectrum ℝ (suvagiyaAdjacency σ)) s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r_*$ be the largest real root of $x^4-2x^3-6x^2+12x-4=0$.",
+      "id": "largest-real-root",
+      "lean_fragment": "private def suvagiyaQuartic (x : ℝ) : ℝ :=\n  x ^ 4 - 2 * x ^ 3 - 6 * x ^ 2 + 12 * x - 4\n\nprivate def suvagiyaQuarticRoots : Set ℝ := {x | suvagiyaQuartic x = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every integer $m\\geq 4$,\n$$\n\\min_{\\sigma\\colon E(C_{8m}(1,2))\\to\\{+1,-1\\}} \\rho(A_\\sigma)=r_*.\n$$",
+      "id": "attained-global-minimum",
+      "lean_fragment": "∀ m : Int, 4 ≤ m →\n    ∃ r : ℝ, IsGreatest suvagiyaQuarticRoots r ∧\n      IsLeast (suvagiyaRadiusValues (8 * m.toNat)) r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03b0bf92f0d3bdb62a997fcd7ca10a86fbc242e5",
+  "reading": {
+    "en": {
+      "contribution": "The target records the attained optimization problem for every integer m ≥ 4. It fixes the cycle-square graph, independent signs, largest absolute real eigenvalue and comparison with the exact quartic root.",
+      "credit": "Vaibhav Suvagiya posed Conjecture 28 and proved its attained upper bound in Theorem 26 of arXiv:2607.17343v2. The fixed TrureTuring declaration result gives the later disproof on 32 vertices.",
+      "motivation": "A quadrilateral-unbalanced signing can minimize within its parity family while a signing outside that family does better. Suvagiya asks whether his explicit period-eight candidate is optimal across the full signing space.",
+      "statement": "For an integer $m\\geq 4$, set $n=8m$. Let $C_n(1,2)$ be the undirected graph with vertex set $\\mathbb Z/n\\mathbb Z$ and edges $\\{i,i+1\\}$ and $\\{i,i+2\\}$ for each $i$, with addition taken modulo $n$. An edge signing $\\sigma\\colon E(C_n(1,2))\\to\\{+1,-1\\}$ assigns a sign independently to each edge. Its real symmetric signed adjacency matrix $A_\\sigma$ has entries $\\sigma(\\{u,v\\})$ on edges and zero elsewhere. Write $\\rho(A_\\sigma)=\\max\\{|\\lambda|\\mid\\lambda\\text{ is an eigenvalue of }A_\\sigma\\}$.\n\nLet $r_*$ be the largest real root of $x^4-2x^3-6x^2+12x-4=0$. Prove or disprove that for every integer $m\\geq 4$,\n$$\n\\min_{\\sigma\\colon E(C_{8m}(1,2))\\to\\{+1,-1\\}} \\rho(A_\\sigma)=r_*.\n$$",
+      "title": "Suvagiya’s period-8 global optimality conjecture (Conjecture 28)"
+    },
+    "zh": {
+      "contribution": "Lean 固定每个整数 m ≥ 4 对应的循环图，允许每条边独立取正负符号，以最大绝对特征值定义谱半径，并将取到的最小谱半径与四次多项式的最大实根比较。",
+      "credit": "Vaibhav Suvagiya 在 arXiv:2607.17343v2 提出猜想 28，并在定理 26 证明可取到的上界。后续否证由 TrureTuring 的固定声明 result 给出，反例有 32 个顶点。",
+      "motivation": "扭曲签名在四边形全部不平衡的奇偶族内达到最小谱半径。Suvagiya 又构造了谱半径更小的周期 8 签名，并追问它能否在全体签名中达到最优。",
+      "statement": "设整数 $m\\geq 4$，令 $n=8m$。无向图 $C_n(1,2)$ 的顶点集为 $\\mathbb Z/n\\mathbb Z$，边为每个 $i$ 对应的 $\\{i,i+1\\}$ 和 $\\{i,i+2\\}$，下标按模 $n$ 相加。边签名 $\\sigma\\colon E(C_n(1,2))\\to\\{+1,-1\\}$ 为每条边独立赋予一个符号。其带符号邻接矩阵 $A_\\sigma$ 是实对称矩阵，边 $\\{u,v\\}$ 对应的元素为 $\\sigma(\\{u,v\\})$，其余元素为零。记 $\\rho(A_\\sigma)=\\max\\{|\\lambda|\\mid\\lambda\\text{ 是 }A_\\sigma\\text{ 的特征值}\\}$。\n\n令 $r_*$ 为 $x^4-2x^3-6x^2+12x-4=0$ 的最大实根。证明或否证，对每个整数 $m\\geq 4$，都有\n$$\n\\min_{\\sigma\\colon E(C_{8m}(1,2))\\to\\{+1,-1\\}} \\rho(A_\\sigma)=r_*.\n$$",
+      "title": "Suvagiya 猜想 28（周期 8 签名的全局最优性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071213-1594-SuvagiyaPeriod8GlobalOptimality",
+  "review_scope": {
+    "boundary_cases": "The smallest graph order is 32. Modulo arithmetic preserves seam edges. All orders in scope have distinct forward and reverse steps and no diagonal edges.",
+    "correspondence": {
+      "conclusion": "The real witness is both the greatest quartic root and the least member of the attained signing-radius set. Those conditions express the exact equality of the paper.",
+      "correspondence": "Each undirected edge has exactly one forward representative at the admitted sizes. Transposition produces the correct real symmetric matrix, and the set extrema reproduce both displayed optimization operations.",
+      "definitions": "Section 3 defines edge signs, signed adjacency and the maximum absolute eigenvalue. Section 12 defines the circulant using the two modular edge steps. Lean builds those objects over Fin n and the reals.",
+      "hypotheses": "Lean quantifies over Int and assumes exactly 4 ≤ m. The conversion to Nat preserves the graph order under that premise, and the two Boolean sign functions range freely.",
+      "reviewer": "site-review-E9P59GQd7wA4c-O-w9xZljYVIM16MwlOYWPBamoohhY",
+      "scope": "The target records the positive conjecture including both Hamilton products. Suvagiya supplied an upper bound on the unrestricted minimum, and the fixed TrureTuring result subsequently negated the full statement.",
+      "source_statement": "Conjecture 28 in §12.3 of arXiv:2607.17343v2, printed and PDF p. 18, asks for the minimum over all signings to equal the largest real quartic root at every order 8m with integer m ≥ 4."
+    },
+    "dependencies": "The target imports Mathlib for finite matrices, rational-to-real casts, spectrum and set extrema. The later TrureTuring declaration is a separate dependency of the solution.",
+    "domains": "Integers m at least four, residue vertices Fin (8 * m.toNat), independent two-valued edge signs, and real spectrum, radius and roots.",
+    "nonvacuity": "The parameter range includes m = 4. Each graph admits signings and every symmetric adjacency has a real eigenvalue. Finiteness supplies both spectral and signing extrema. Theorem 26 supplies the quartic-root witness and an attaining signing.",
+    "preparer": "site-publication-03b0bf92f0d3bdb62a997fcd7ca10a86fbc242e5",
+    "reviewer": "site-review-E9P59GQd7wA4c-O-w9xZljYVIM16MwlOYWPBamoohhY",
+    "source_sha256": "b9b552ff9f2fb58a30d4c92c79891cf450aef812b94c1c181cb45666b9b9ad82",
+    "target_digest": "2810297d3db59b0d960b58045d0072f31de6ae13e8a75f52b4a77749691fcf9f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vaibhav Suvagiya"
+    ],
+    "locator": "arXiv:2607.17343v2, §12.3, Conjecture 28 (Period-8 global optimality), printed and PDF p. 18.",
+    "path": "README.md",
+    "prior_credit": "Vaibhav Suvagiya posed Conjecture 28 and proved the attained upper bound in Theorem 26. TrureTuring’s fixed declaration result refutes the full conjecture using an unrestricted signing on 32 vertices whose spectral radius is at most 279/100, strictly below the largest real root of the quartic.",
+    "revision": "03b0bf92f0d3bdb62a997fcd7ca10a86fbc242e5",
+    "sha256": "b9b552ff9f2fb58a30d4c92c79891cf450aef812b94c1c181cb45666b9b9ad82"
+  },
+  "source_digest": "b9b552ff9f2fb58a30d4c92c79891cf450aef812b94c1c181cb45666b9b9ad82",
+  "sources": {
+    "README.md": {
+      "sha256": "b9b552ff9f2fb58a30d4c92c79891cf450aef812b94c1c181cb45666b9b9ad82"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Independent signs on the two types of forward edge. -/\nprivate abbrev suvagiyaSigning (n : Nat) := (Fin n → Bool) × (Fin n → Bool)\n\nprivate def suvagiyaEdgeSign (b : Bool) : ℚ := if b then 1 else -1\n\nprivate def suvagiyaForward {n : Nat} (σ : suvagiyaSigning n) :\n    Matrix (Fin n) (Fin n) ℚ := fun i j =>\n  if j.val = (i.val + 1) % n then suvagiyaEdgeSign (σ.1 i)\n  else if j.val = (i.val + 2) % n then suvagiyaEdgeSign (σ.2 i)\n  else 0\n\n/-- Add the transpose to put each undirected edge sign in both matrix entries. -/\nprivate def suvagiyaAdjacencyRat {n : Nat} (σ : suvagiyaSigning n) :\n    Matrix (Fin n) (Fin n) ℚ :=\n  suvagiyaForward σ + (suvagiyaForward σ).transpose\n\nprivate noncomputable def suvagiyaAdjacency {n : Nat} (σ : suvagiyaSigning n) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  (suvagiyaAdjacencyRat σ).map (Rat.castHom ℝ)\n\nprivate def suvagiyaQuartic (x : ℝ) : ℝ :=\n  x ^ 4 - 2 * x ^ 3 - 6 * x ^ 2 + 12 * x - 4\n\nprivate def suvagiyaQuarticRoots : Set ℝ := {x | suvagiyaQuartic x = 0}\n\n/-- The set of attained spectral radii over all independent edge signings. -/\nprivate def suvagiyaRadiusValues (n : Nat) : Set ℝ :=\n  {s | ∃ σ : suvagiyaSigning n, IsGreatest (abs '' spectrum ℝ (suvagiyaAdjacency σ)) s}\n\n/-- Suvagiya's Conjecture 28 on the unrestricted minimum for the square of a cycle. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : Int, 4 ≤ m →\n    ∃ r : ℝ, IsGreatest suvagiyaQuarticRoots r ∧\n      IsLeast (suvagiyaRadiusValues (8 * m.toNat)) r\n",
+    "state": "preparing",
+    "target_digest": "2810297d3db59b0d960b58045d0072f31de6ae13e8a75f52b4a77749691fcf9f"
+  },
+  "target_id": "proposition"
+}
