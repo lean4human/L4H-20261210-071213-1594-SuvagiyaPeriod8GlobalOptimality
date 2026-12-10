@@ -24,6 +24,30 @@
           "value": "猜想询问定理 26 给出的周期 8 签名，能否在这族循环图的所有签名中使邻接矩阵特征值的最大绝对值达到最小。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest graph order is 32. Modulo arithmetic preserves seam edges. All orders in scope have distinct forward and reverse steps and no diagonal edges.",
+        "correspondence": {
+          "conclusion": "The real witness is both the greatest quartic root and the least member of the attained signing-radius set. Those conditions express the exact equality of the paper.",
+          "correspondence": "Each undirected edge has exactly one forward representative at the admitted sizes. Transposition produces the correct real symmetric matrix, and the set extrema reproduce both displayed optimization operations.",
+          "definitions": "Section 3 defines edge signs, signed adjacency and the maximum absolute eigenvalue. Section 12 defines the circulant using the two modular edge steps. Lean builds those objects over Fin n and the reals.",
+          "hypotheses": "Lean quantifies over Int and assumes exactly 4 ≤ m. The conversion to Nat preserves the graph order under that premise, and the two Boolean sign functions range freely.",
+          "reviewer": "site-review-E9P59GQd7wA4c-O-w9xZljYVIM16MwlOYWPBamoohhY",
+          "scope": "The target records the positive conjecture including both Hamilton products. Suvagiya supplied an upper bound on the unrestricted minimum, and the fixed TrureTuring result subsequently negated the full statement.",
+          "source_statement": "Conjecture 28 in §12.3 of arXiv:2607.17343v2, printed and PDF p. 18, asks for the minimum over all signings to equal the largest real quartic root at every order 8m with integer m ≥ 4."
+        },
+        "dependencies": "The target imports Mathlib for finite matrices, rational-to-real casts, spectrum and set extrema. The later TrureTuring declaration is a separate dependency of the solution.",
+        "domains": "Integers m at least four, residue vertices Fin (8 * m.toNat), independent two-valued edge signs, and real spectrum, radius and roots.",
+        "evidence": {
+          "audit_sha256": "ed2b6f1ba7d8e567e45ba17130174092e80b77ad947042fd1fac9fec87e59e0f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de94da65a7965ed94f74a38488f8df670c55074e7c92687dc79579af85a5f23e"
+        },
+        "nonvacuity": "The parameter range includes m = 4. Each graph admits signings and every symmetric adjacency has a real eigenvalue. Finiteness supplies both spectral and signing extrema. Theorem 26 supplies the quartic-root witness and an attaining signing.",
+        "preparer": "site-publication-03b0bf92f0d3bdb62a997fcd7ca10a86fbc242e5",
+        "reviewer": "site-review-E9P59GQd7wA4c-O-w9xZljYVIM16MwlOYWPBamoohhY",
+        "source_sha256": "b9b552ff9f2fb58a30d4c92c79891cf450aef812b94c1c181cb45666b9b9ad82",
+        "target_digest": "2810297d3db59b0d960b58045d0072f31de6ae13e8a75f52b4a77749691fcf9f"
+      },
       "source": {
         "authors": [
           "Vaibhav Suvagiya"
@@ -34,7 +58,7 @@
         "revision": "03b0bf92f0d3bdb62a997fcd7ca10a86fbc242e5",
         "sha256": "b9b552ff9f2fb58a30d4c92c79891cf450aef812b94c1c181cb45666b9b9ad82"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2810297d3db59b0d960b58045d0072f31de6ae13e8a75f52b4a77749691fcf9f"
     }
   }

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first included integer is m = 4, with n = 32. Negative integers and the sizes n = 8, 16, 24 lie outside the quantified range.",
+      "clause": "integer-domain",
+      "conclusion": "At each allowed m the target asserts one real value shared by the largest quartic root and the least signing radius.",
+      "definitions": "The source graph order is n = 8m. After the bound, m.toNat retains the integer value of m and permits Fin indexing.",
+      "dependencies": "The correspondence uses the standard Int.toNat conversion on nonnegative integers and Fin indexing at order 8 * m.toNat.",
+      "hypotheses": "The only condition on the integer parameter is m ≥ 4. Divisibility by eight is imposed by forming the graph order, rather than by a separate assumption.",
+      "nonvacuity": "The premise holds at m = 4 and hence the domain is nonempty. All allowed orders have a nonempty vertex set.",
+      "quantifiers": "The source quantifies over every integer m with m ≥ 4. Lean uses a universal Int binder followed by the implication 4 ≤ m.",
+      "scope_and_credit": "This is Suvagiya’s §12.3 Conjecture 28 at its full stated range, as printed on page 18 of the fixed v2 paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo reduction includes the wraparound edges, for example the step-two edge from n−1 to 1. The allowed orders avoid edge collisions and loops.",
+      "clause": "circulant-edges",
+      "conclusion": "The two forward choices enumerate the 2n unordered edges exactly once each. Symmetrizing recovers undirected support without doubling any entry.",
+      "definitions": "Fin n supplies canonical residues. The two modular tests implement the edges with forward differences one and two, and the transpose supplies their reverses.",
+      "dependencies": "The graph encoding uses the modulo tests in suvagiyaForward and the addition of its transpose in suvagiyaAdjacencyRat.",
+      "hypotheses": "The allowed orders are at least 32, so the residue classes 1, 2, −1 and −2 are distinct and exclude zero.",
+      "nonvacuity": "The initial allowed graph has 32 vertices and includes both edge families, so neither branch represents an empty graph feature.",
+      "quantifiers": "For every residue i the paper includes one forward edge of each of lengths one and two. Lean checks each pair of indexed vertices i and j.",
+      "scope_and_credit": "The graph is Suvagiya’s circulant from the opening of §12 on page 14, with the order specialized by Conjecture 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Wraparound signs use the same Boolean coordinates as all other signs. Changing one edge sign leaves every other edge sign fixed.",
+      "clause": "independent-signings",
+      "conclusion": "The pair of Boolean functions represents all maps from the undirected edge set into {+1,−1}, with each map represented exactly once.",
+      "definitions": "The first Boolean function labels step-one edges and the second labels step-two edges. suvagiyaEdgeSign sends true to +1 and false to −1.",
+      "dependencies": "This range follows from suvagiyaSigning, suvagiyaEdgeSign and the two disjoint modular tests in suvagiyaForward.",
+      "hypotheses": "The unique forward representative of each edge for n ≥ 32 is the only indexing fact required for this bijective description of all signings.",
+      "nonvacuity": "All-plus is one member of this finite carrier. Flipping a single Boolean gives another independently specified signing.",
+      "quantifiers": "The optimization ranges over every signing. An independent Boolean is available at every vertex in each of the two edge families.",
+      "scope_and_credit": "The signing convention comes from §3, p. 3. Conjecture 28 optimizes that entire signing space, as emphasized by Remark 27 on p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Flipping the wraparound step-one edge alone reverses the Hamilton product and stays within the same graph and size range.",
+      "clause": "both-hamilton-products",
+      "conclusion": "Both products contribute candidates for the same minimum in the target. This recovers the unrestricted global comparison in Conjecture 28.",
+      "definitions": "The Hamilton sign product is the product of the n signs from the first Boolean function. The step-two function supplies independent chords.",
+      "dependencies": "suvagiyaRadiusValues takes an unrestricted existential over suvagiyaSigning, whose two function components have no additional predicates.",
+      "hypotheses": "The paper’s conjecture requires all signings. The fixed target imposes no equation on the Hamilton sign product and no periodic or parity condition.",
+      "nonvacuity": "All-plus gives product +1. Taking exactly one negative step-one sign gives product −1, at every admissible size.",
+      "quantifiers": "For each admissible m the existential signer in radiusValues can range over either sign product around the step-one Hamilton cycle.",
+      "scope_and_credit": "Remark 27 distinguishes the positive-holonomy periodic search from the full conjecture. The author gives unrestricted scope to the latter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no self-edges at the admitted orders, so the diagonal stays zero. Wraparound edges also have equal entries in opposite positions.",
+      "clause": "signed-adjacency",
+      "conclusion": "The real matrix is symmetric and equals the paper’s signed adjacency, with edge signs on the support and zero entries off it.",
+      "definitions": "The forward matrix carries the selected rational sign in one direction. Adding the transpose and mapping entries to ℝ gives the same sign in both directions.",
+      "dependencies": "The Lean definition uses rational forward entries, matrix transpose and addition, and the rational-to-real ring homomorphism.",
+      "hypotheses": "Distinct forward and reverse differences at n ≥ 32 exclude overlap. The cast preserves each of the only three entries, zero and the two signs.",
+      "nonvacuity": "For every admitted signing this construction produces an n by n matrix, including at the counterexample size n = 32.",
+      "quantifiers": "The construction applies to every signing and to every ordered pair of vertices when forming the matrix entries.",
+      "scope_and_credit": "The signed adjacency convention is Suvagiya’s §3 definition on p. 3, instantiated on the §12 graph from p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues do not change the maximum. A negative eigenvalue of largest magnitude contributes its positive absolute value.",
+      "clause": "spectral-radius",
+      "conclusion": "The resulting value equals the paper’s largest absolute eigenvalue, including an eigenvalue of either sign realizing that value.",
+      "definitions": "The real matrix spectrum supplies the real eigenvalues. The image under abs gives their magnitudes, and IsGreatest identifies their attained maximum.",
+      "dependencies": "This uses the matrix spectrum in Mathlib, the real spectral theorem for symmetric matrices, the abs image and the set predicate IsGreatest.",
+      "hypotheses": "Real symmetry and positive finite dimension ensure a finite nonempty real spectrum that contains all eigenvalues relevant to the radius.",
+      "nonvacuity": "The symmetric matrix has n ≥ 32 eigenvalues counted with multiplicity, so its set of distinct eigenvalues and their magnitudes are nonempty.",
+      "quantifiers": "For each allowed signing the maximum ranges over the absolute values of all its adjacency eigenvalues.",
+      "scope_and_credit": "The radius is the two-sided spectral quantity defined in Suvagiya’s §3, p. 3, and used in the conjecture on p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The other real roots and any complex roots play no separate role. The target uses the greatest real root with its original exact algebraic specification.",
+      "clause": "largest-real-root",
+      "conclusion": "IsGreatest suvagiyaQuarticRoots r requires both membership in the zero set and maximality in the real order, which selects the specified largest root.",
+      "definitions": "suvagiyaQuartic uses coefficients 1, −2, −6, 12 and −4 in descending powers. suvagiyaQuarticRoots is the real zero set.",
+      "dependencies": "The root correspondence uses the exact real polynomial definition and IsGreatest. The paper’s Theorem 26 fixes the same constant.",
+      "hypotheses": "The root definition is independent of n, m and σ. Its only membership test is vanishing of the given quartic over ℝ.",
+      "nonvacuity": "Theorem 26 identifies the real root used in the claim. A nonconstant quartic has finitely many real roots, so a nonempty zero set has a greatest element.",
+      "quantifiers": "The comparison value is a real root that is at least every real root. Uniqueness means the witness under each m denotes the same constant.",
+      "scope_and_credit": "The displayed polynomial and the greatest-real-root requirement occur immediately within Suvagiya’s Conjecture 28 on p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size n = 32 belongs to the universal claim. The comparison imposes the same lower bound on every signing at that size and every larger admitted size.",
+      "clause": "attained-global-minimum",
+      "conclusion": "The same r satisfies the largest-root and least-radius predicates, expressing equality of the unrestricted minimum with r_* in the positive conjecture.",
+      "definitions": "suvagiyaRadiusValues collects the actual maxima and IsLeast requires that r belong to this set and bound it from below. IsGreatest fixes r as the quartic constant.",
+      "dependencies": "The extrema are stated using IsGreatest and IsLeast in Mathlib. The target asserts the full equality independently of the later upstream disproof.",
+      "hypotheses": "The graph order is 8m and the signing range contains both Hamilton sign products. Finite nonempty signing and spectrum sets account for all asserted attainment.",
+      "nonvacuity": "Both the signing range and each associated real spectrum are nonempty and finite. Theorem 26 supplies a signing with radius r_* for each allowed order.",
+      "quantifiers": "For every admitted integer m there is a real root witness r such that one signing attains radius r and every signing has radius at least r.",
+      "scope_and_credit": "Suvagiya proves the attained upper bound in Theorem 26 and leaves the matching lower bound open on p. 18. The later TrureTuring declaration refutes the full target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "de94da65a7965ed94f74a38488f8df670c55074e7c92687dc79579af85a5f23e",
+  "repository": "lean4human/L4H-20261210-071213-1594-SuvagiyaPeriod8GlobalOptimality",
+  "reviewer_operation": "site-review-E9P59GQd7wA4c-O-w9xZljYVIM16MwlOYWPBamoohhY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and Lean cover the whole p. 18 conjecture, including the integer boundary, all modular edges, both Hamilton sign products, real signed adjacency, largest absolute eigenvalue, exact largest real quartic root and attained unrestricted minimum. The §3 and §12 definitions and Remarks 27 and 29 confirm the domain and scope. Theorem 26 supplies the upper bound. The later disproof has separate credit and does not alter the frozen positive assertion.",
+  "source_digest": "b9b552ff9f2fb58a30d4c92c79891cf450aef812b94c1c181cb45666b9b9ad82",
+  "target_id": "proposition"
+}
