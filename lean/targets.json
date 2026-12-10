@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071213-1594-SuvagiyaPeriod8GlobalOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $m\\geq 4$, set $n=8m$. Let $C_n(1,2)$ be the undirected graph with vertex set $\\mathbb Z/n\\mathbb Z$ and edges $\\{i,i+1\\}$ and $\\{i,i+2\\}$ for each $i$, with addition taken modulo $n$. An edge signing $\\sigma\\colon E(C_n(1,2))\\to\\{+1,-1\\}$ assigns a sign independently to each edge. Its real symmetric signed adjacency matrix $A_\\sigma$ has entries $\\sigma(\\{u,v\\})$ on edges and zero elsewhere. Write $\\rho(A_\\sigma)=\\max\\{|\\lambda|\\mid\\lambda\\text{ is an eigenvalue of }A_\\sigma\\}$.\n\nLet $r_*$ be the largest real root of $x^4-2x^3-6x^2+12x-4=0$. Prove or disprove that for every integer $m\\geq 4$,\n$$\n\\min_{\\sigma\\colon E(C_{8m}(1,2))\\to\\{+1,-1\\}} \\rho(A_\\sigma)=r_*.\n$$",
+          "title": "Suvagiya’s period-8 global optimality conjecture (Conjecture 28)",
+          "value": "The conjecture asks whether the explicit period-8 signing of Theorem 26 minimizes the largest absolute adjacency eigenvalue among all signings of these circulant graphs."
+        },
+        "zh": {
+          "statement": "设整数 $m\\geq 4$，令 $n=8m$。无向图 $C_n(1,2)$ 的顶点集为 $\\mathbb Z/n\\mathbb Z$，边为每个 $i$ 对应的 $\\{i,i+1\\}$ 和 $\\{i,i+2\\}$，下标按模 $n$ 相加。边签名 $\\sigma\\colon E(C_n(1,2))\\to\\{+1,-1\\}$ 为每条边独立赋予一个符号。其带符号邻接矩阵 $A_\\sigma$ 是实对称矩阵，边 $\\{u,v\\}$ 对应的元素为 $\\sigma(\\{u,v\\})$，其余元素为零。记 $\\rho(A_\\sigma)=\\max\\{|\\lambda|\\mid\\lambda\\text{ 是 }A_\\sigma\\text{ 的特征值}\\}$。\n\n令 $r_*$ 为 $x^4-2x^3-6x^2+12x-4=0$ 的最大实根。证明或否证，对每个整数 $m\\geq 4$，都有\n$$\n\\min_{\\sigma\\colon E(C_{8m}(1,2))\\to\\{+1,-1\\}} \\rho(A_\\sigma)=r_*.\n$$",
+          "title": "Suvagiya 猜想 28（周期 8 签名的全局最优性）",
+          "value": "猜想询问定理 26 给出的周期 8 签名，能否在这族循环图的所有签名中使邻接矩阵特征值的最大绝对值达到最小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vaibhav Suvagiya"
+        ],
+        "locator": "arXiv:2607.17343v2, §12.3, Conjecture 28 (Period-8 global optimality), printed and PDF p. 18.",
+        "path": "README.md",
+        "prior_credit": "Vaibhav Suvagiya posed Conjecture 28 and proved the attained upper bound in Theorem 26. TrureTuring’s fixed declaration result refutes the full conjecture using an unrestricted signing on 32 vertices whose spectral radius is at most 279/100, strictly below the largest real root of the quartic.",
+        "revision": "03b0bf92f0d3bdb62a997fcd7ca10a86fbc242e5",
+        "sha256": "b9b552ff9f2fb58a30d4c92c79891cf450aef812b94c1c181cb45666b9b9ad82"
+      },
+      "state": "preparing",
+      "target_digest": "2810297d3db59b0d960b58045d0072f31de6ae13e8a75f52b4a77749691fcf9f"
+    }
+  }
 }
